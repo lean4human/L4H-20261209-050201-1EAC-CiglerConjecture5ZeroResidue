@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "C_{r,j}=\\begin{cases}\n[x^j]C(x)^r,&j\\ge 0,\\\\\n0,&j<0.\n\\end{cases}",
+      "id": "catalan-power-coefficients",
+      "lean_fragment": "if j < 0 then 0\n  else if j = 0 then 1\n  else\n    (power : ℚ) / (2 * (j.toNat : ℚ) + power) *\n      ((2 * j.toNat + power).choose j.toNat : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{r,s}(N)=\\det\\bigl(C_{r,i+j+s}\\bigr)_{0\\le i,j<N},\\qquad D_{r,s}(0)=1.",
+      "id": "shifted-hankel-determinant",
+      "lean_fragment": "(Matrix.of fun i j : Fin size => catalanPowerCoeff power ((i : ℤ) + j + shift)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following identity for all integers $n,k\\ge 1$ and $m\\ge -1$.\n\n$$\n(-1)^{n\\binom{k+m}{2}}D_{2k+2m,-m}\\bigl((k+m)n\\bigr)=(n+1)^{k-1}.\n$$",
+      "id": "first-identity-of-equation-18",
+      "lean_fragment": "∀ (n k : ℕ) (m : ℤ), 1 ≤ n → 1 ≤ k → -1 ≤ m →\n    let halfPower := ((k : ℤ) + m).toNat\n    (-1 : ℚ) ^ (n * halfPower.choose 2) *\n        CiglerConjecture5.shiftedHankel (2 * halfPower) (-m) (halfPower * n) =\n      ((n : ℚ) + 1) ^ (k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-00527d4e8cc44d6c4d99952827113c07e2d848e5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the first identity of (18) with an integer shift, exact rational matrix entries, and the original bounds. The formula includes matrices with zero entries from negative coefficient indices.",
+      "credit": "Johann Cigler states the conjecture in arXiv:2308.07642v2 (2023), §2.1, p. 4. The k=1 evaluations for m≥0 follow from his Theorem 2, which cites Cigler and Christian Krattenthaler's Corollary 15 (2011). Equation (15), citing Krattenthaler's determinant calculus, supplies the k=2, m=−1 case using the Catalan generating-function identity.",
+      "motivation": "Cigler's determinant experiments suggest explicit polynomial values along certain size progressions. The first identity in Conjecture 5 gives the value at every positive multiple of k+m when k+m is positive and includes the empty determinant when k+m is zero.",
+      "statement": "Prove the following identity for all integers $n,k\\ge 1$ and $m\\ge -1$.\n\n$$\n(-1)^{n\\binom{k+m}{2}}D_{2k+2m,-m}\\bigl((k+m)n\\bigr)=(n+1)^{k-1}.\n$$",
+      "title": "Cigler’s Conjecture 5 on Hankel determinants of even Catalan powers at multiples of k+m"
+    },
+    "zh": {
+      "contribution": "Lean 按原文的范围写出式 (18) 首式，保留整数移位，用有理数精确表示矩阵元素，并对系数的负指标补零。",
+      "credit": "Johann Cigler 在 arXiv:2308.07642v2（2023）第 2.1 节第 4 页提出猜想。k=1、m≥0 的取值来自定理 2，该定理引用 Cigler 与 Christian Krattenthaler（2011）的推论 15。式 (15) 引用 Krattenthaler 的行列式公式，经卡塔兰生成函数恒等式给出 k=2、m=−1 的情形。",
+      "motivation": "Cigler 从行列式算例中提出若干阶数等差数列上的显式多项式取值。猜想 5 首式给出 k+m 为正时各正倍数处的值，也包括 k+m 为零时的空行列式。",
+      "statement": "证明下列恒等式对所有整数 $n,k\\ge 1$ 和 $m\\ge -1$ 成立。\n\n$$\n(-1)^{n\\binom{k+m}{2}}D_{2k+2m,-m}\\bigl((k+m)n\\bigr)=(n+1)^{k-1}.\n$$",
+      "title": "Cigler 猜想 5 中卡塔兰数偶次卷积幂的零余数类 Hankel 行列式公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050201-1EAC-CiglerConjecture5ZeroResidue",
+  "review_scope": {
+    "boundary_cases": "The domain includes k=1,m=−1 for every n≥1. It has k+m=0 and both exponents zero, reducing to the determinant of the empty matrix, which is one. At j=0 the Catalan power coefficient is one for every nonnegative power, and the formula at positive j with power zero gives zero.",
+    "correspondence": {
+      "conclusion": "The determinant with convolution exponent 2(k+m), shift −m and order (k+m)n, multiplied by (−1)^(n binom(k+m,2)), equals (n+1)^(k−1).",
+      "correspondence": "Since k+m≥0 and k−1≥0, the natural conversion of k+m and natural subtraction k−1 are exact. Fin N gives the consecutive determinant indices. Equation (1) supplies the rational coefficient formula for positive r and j, and all determinant equalities use exact arithmetic.",
+      "definitions": "C_{r,j} is the degree-j coefficient of C(x)^r, extended by zero to negative j. D_{r,s}(N) has entries C_{r,i+j+s} for 0≤i,j<N and value one at N=0.",
+      "hypotheses": "The restrictions are n,k≥1 and m≥−1 over the integers. Lean uses natural numbers for the already positive n and k and an integer for m.",
+      "reviewer": "site-review-stgVeHdU4zoWizIX1DRiRdNQ9dosY5u8zHYb8IgOiKE",
+      "scope": "The target takes the entire first identity of (18). The second identity uses order (k+m)n+1+m and a further right-hand sign. The two formulas coincide on the m=−1 slice with the empty-order convention. Conjecture 4 asks for polynomiality and Conjecture 8 concerns other residues and leading coefficients.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2, §2.1, p. 4, Conjecture 5, first identity in (18). Section 1, p. 1, equations (1) and (2) define the coefficients and determinant."
+    },
+    "dependencies": "The frozen definitions use Mathlib natural binomial coefficients, rationals, and finite matrix determinants.",
+    "domains": "The parameters n and k are natural, m and the shift and coefficient indices are integral, the matrix order and convolution exponent are natural, and the coefficient and determinant values are rational.",
+    "nonvacuity": "The admissible triple n=1,k=2,m=1 uses an order-three matrix with negative shift and determinant −2. Its sign correction gives the required value 2.",
+    "preparer": "site-publication-00527d4e8cc44d6c4d99952827113c07e2d848e5",
+    "reviewer": "site-review-stgVeHdU4zoWizIX1DRiRdNQ9dosY5u8zHYb8IgOiKE",
+    "source_sha256": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a",
+    "target_digest": "9bf88b1af622ed0ccac9adaffe23ec2739568eb1b065742837332e74f1eced88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2308.07642v2, §2.1, p. 4, Conjecture 5, first identity in equation (18). 第 2.1 节第 4 页，猜想 5，式 (18) 的第一式。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler proposed the identity and supplied examples on p. 4. His Theorem 2 credits Johann Cigler and Christian Krattenthaler, Some determinants of path generating functions (2011), Corollary 15. Equation (10) in Cigler’s preprint implies the case k=1 with m≥0. The classical evaluation (15) cited on p. 3 gives the case k=2, m=−1 by identifying the squared Catalan coefficients with the ordinary Catalan coefficients shifted by one.",
+    "revision": "00527d4e8cc44d6c4d99952827113c07e2d848e5",
+    "sha256": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a"
+  },
+  "source_digest": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a",
+  "sources": {
+    "README.md": {
+      "sha256": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Rat.Defs\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The coefficient of degree `j` in the `power`th power of the Catalan generating function,\nextended by zero at negative indices. -/\ndef CiglerConjecture5.catalanPowerCoeff (power : ℕ) (j : ℤ) : ℚ :=\n  if j < 0 then 0\n  else if j = 0 then 1\n  else\n    (power : ℚ) / (2 * (j.toNat : ℚ) + power) *\n      ((2 * j.toNat + power).choose j.toNat : ℚ)\n\n/-- The order-`size` Hankel determinant with integer shift `shift`. -/\ndef CiglerConjecture5.shiftedHankel (power : ℕ) (shift : ℤ) (size : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin size => catalanPowerCoeff power ((i : ℤ) + j + shift)).det\n\n/-- Johann Cigler, arXiv:2308.07642v2, §2.1, Conjecture 5, first identity in (18). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (m : ℤ), 1 ≤ n → 1 ≤ k → -1 ≤ m →\n    let halfPower := ((k : ℤ) + m).toNat\n    (-1 : ℚ) ^ (n * halfPower.choose 2) *\n        CiglerConjecture5.shiftedHankel (2 * halfPower) (-m) (halfPower * n) =\n      ((n : ℚ) + 1) ^ (k - 1)\n",
+    "state": "preparing",
+    "target_digest": "9bf88b1af622ed0ccac9adaffe23ec2739568eb1b065742837332e74f1eced88"
+  },
+  "target_id": "proposition"
+}
