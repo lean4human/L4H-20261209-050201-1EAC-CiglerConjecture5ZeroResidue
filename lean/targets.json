@@ -24,6 +24,30 @@
           "value": "该恒等式给出阶数为 $k+m$ 的倍数时移位 Hankel 行列式的值。即使移位导致矩阵中出现由负指标产生的零项，乘以指定的符号因子后，其值仍由同一个显式多项式 $(n+1)^{k-1}$ 给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes k=1,m=−1 for every n≥1. It has k+m=0 and both exponents zero, reducing to the determinant of the empty matrix, which is one. At j=0 the Catalan power coefficient is one for every nonnegative power, and the formula at positive j with power zero gives zero.",
+        "correspondence": {
+          "conclusion": "The determinant with convolution exponent 2(k+m), shift −m and order (k+m)n, multiplied by (−1)^(n binom(k+m,2)), equals (n+1)^(k−1).",
+          "correspondence": "Since k+m≥0 and k−1≥0, the natural conversion of k+m and natural subtraction k−1 are exact. Fin N gives the consecutive determinant indices. Equation (1) supplies the rational coefficient formula for positive r and j, and all determinant equalities use exact arithmetic.",
+          "definitions": "C_{r,j} is the degree-j coefficient of C(x)^r, extended by zero to negative j. D_{r,s}(N) has entries C_{r,i+j+s} for 0≤i,j<N and value one at N=0.",
+          "hypotheses": "The restrictions are n,k≥1 and m≥−1 over the integers. Lean uses natural numbers for the already positive n and k and an integer for m.",
+          "reviewer": "site-review-stgVeHdU4zoWizIX1DRiRdNQ9dosY5u8zHYb8IgOiKE",
+          "scope": "The target takes the entire first identity of (18). The second identity uses order (k+m)n+1+m and a further right-hand sign. The two formulas coincide on the m=−1 slice with the empty-order convention. Conjecture 4 asks for polynomiality and Conjecture 8 concerns other residues and leading coefficients.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2, §2.1, p. 4, Conjecture 5, first identity in (18). Section 1, p. 1, equations (1) and (2) define the coefficients and determinant."
+        },
+        "dependencies": "The frozen definitions use Mathlib natural binomial coefficients, rationals, and finite matrix determinants.",
+        "domains": "The parameters n and k are natural, m and the shift and coefficient indices are integral, the matrix order and convolution exponent are natural, and the coefficient and determinant values are rational.",
+        "evidence": {
+          "audit_sha256": "5071fb70c279f2ad8d475a5118bc4562f0753a168f689c89b7c1c4133acdf258",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72902e76dbe320072eb9108d97b8d097c06294e129ded37f4b350c53ebddcfac"
+        },
+        "nonvacuity": "The admissible triple n=1,k=2,m=1 uses an order-three matrix with negative shift and determinant −2. Its sign correction gives the required value 2.",
+        "preparer": "site-publication-00527d4e8cc44d6c4d99952827113c07e2d848e5",
+        "reviewer": "site-review-stgVeHdU4zoWizIX1DRiRdNQ9dosY5u8zHYb8IgOiKE",
+        "source_sha256": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a",
+        "target_digest": "9bf88b1af622ed0ccac9adaffe23ec2739568eb1b065742837332e74f1eced88"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "00527d4e8cc44d6c4d99952827113c07e2d848e5",
         "sha256": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bf88b1af622ed0ccac9adaffe23ec2739568eb1b065742837332e74f1eced88"
     }
   }

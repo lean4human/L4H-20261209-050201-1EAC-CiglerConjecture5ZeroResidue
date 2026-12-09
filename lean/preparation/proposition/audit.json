@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j=0 branch covers the constant term also at r=0, avoiding the expression 0/0. Exponent zero occurs in the target only at empty order.",
+      "clause": "catalan-power-coefficients",
+      "conclusion": "For positive r the values agree with (1) and the negative-index convention on p. 1. At r=0 they are the coefficients of 1.",
+      "definitions": "For j>0 the binomial coefficient in (1) is multiplied by r/(2j+r) in ℚ. For j<0 the coefficient is zero and for j=0 it is one.",
+      "dependencies": "Nat.choose and rational arithmetic evaluate the binomial expression exactly.",
+      "hypotheses": "The denominator in the positive-index branch is positive. The conversion of j to Nat is used only for positive j.",
+      "nonvacuity": "At r=6 the entries for j=−1,0,1,2 are 0,1,6,27 respectively.",
+      "quantifiers": "A coefficient is defined for each integer index j at each natural convolution exponent r.",
+      "scope_and_credit": "The coefficients and their extension to negative indices are specified in Cigler's §1, equation (1) and the paragraph introducing (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is empty and its determinant is one. A negative shifted index gives a zero entry.",
+      "clause": "shifted-hankel-determinant",
+      "conclusion": "The matrix entries and determinant agree with D_{r,s}(N) of equation (2).",
+      "definitions": "The entries use the integer sum i+j+s over Fin N, and the determinant is the exact finite matrix determinant over ℚ.",
+      "dependencies": "Matrix.of, Matrix.det, Fin and the empty determinant convention implement the definition.",
+      "hypotheses": "The order is nonnegative and the shift can have either sign.",
+      "nonvacuity": "At r=6, s=−1, N=3 the first row is (0,1,6), and the determinant is −2.",
+      "quantifiers": "For any order N the rows and columns each run from 0 through N−1. The shift is integral.",
+      "scope_and_credit": "Cigler specifies the determinant, shift and empty-order value in §1, p. 1, equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (k,m)=(1,−1) both powers and the order are zero. For k=1,m≥0, (10) with its parameter m+1 yields the required equality. For k=2,m=−1, xC(x)^2=C(x)−1 and (15) give D_{2,1}(n)=D_{1,2}(n)=n+1.",
+      "clause": "first-identity-of-equation-18",
+      "conclusion": "The signed determinant equals (n+1)^(k−1) as an exact rational equality.",
+      "definitions": "halfPower is exactly k+m under the hypotheses. The convolution exponent 2*halfPower, integer shift −m, order halfPower*n, and both natural exponents match the printed expression.",
+      "dependencies": "The proposition uses the frozen determinant definition, Nat.choose, and powers in ℚ. The published special-case evaluations document the prior mathematical results.",
+      "hypotheses": "Positivity of n and k and the lower bound on m are the only hypotheses. They imply k+m≥0.",
+      "nonvacuity": "At n=1,k=2,m=1, the sign is (−1)^3 and the equality reads (−1)^3·(−2)=2.",
+      "quantifiers": "All n,k≥1 and m≥−1 are included, with integer m.",
+      "scope_and_credit": "Johann Cigler posed this identity in §2.1, p. 4. His Conjecture 5 also displays a distinct second identity, specified by the +1+m order offset and the sign (−1)^binom(m+1,2). Theorem 2 credits Cigler and Krattenthaler for (10), and §2 cites Krattenthaler for (15).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72902e76dbe320072eb9108d97b8d097c06294e129ded37f4b350c53ebddcfac",
+  "repository": "lean4human/L4H-20261209-050201-1EAC-CiglerConjecture5ZeroResidue",
+  "reviewer_operation": "site-review-stgVeHdU4zoWizIX1DRiRdNQ9dosY5u8zHYb8IgOiKE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5 is printed as two equalities at different determinant orders. The English and Chinese publication text identify the first equality explicitly and preserve its three lower bounds, power, shift, order, sign, and right-hand exponent. The frozen Lean file matches the published Lean input. Equation (1) gives the coefficients used in the entries. Equation (2) gives the integer index shift, the negative-index zero convention, and the empty determinant. Extending the coefficient rule to exponent zero via C(x)^0=1 evaluates the sole zero-order edge allowed by the first equality. The preprint's Theorem 2 and equations (14)–(15) give special cases and the text following (18) gives examples. The fixed source poses the full first identity as a conjecture.",
+  "source_digest": "7970663a28618a1e523a25ae50c3f1cbc7e334f0e5746c9153b370b3005c450a",
+  "target_id": "proposition"
+}
